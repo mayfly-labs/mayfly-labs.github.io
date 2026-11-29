@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayfly · Make the little app you wish you had</title>
+<meta name="description" content="Describe what you need. Mayfly builds a small web app and runs it on your computer, behind sign-in, for you and the people you share it with.">
+<meta name="theme-color" content="#FFE7A8">
+<meta property="og:title" content="Mayfly">
+<meta property="og:description" content="Make the little app you wish you had">
+<meta property="og:image" content="https://mayfly-labs.github.io/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="#top"><img src="assets/logo.svg" alt="">Mayfly</a>
+<div class="nav-end">
+<a href="#apps">Apps</a>
+<a href="#how">How it works</a>
+<a href="#why">Why Mayfly</a>
+<a class="button small" href="https://github.com/JGalego/mayfly"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>GitHub</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="sun" aria-hidden="true"></div>
+<div class="water" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="wrap">
+<div class="hero-text">
+<p class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l18 0"/><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/></svg>Free, open source and on your computer</p>
+<h1>Make the little app you wish you had</h1>
+<p class="lede">Describe what you need. Mayfly builds a small web app and runs it on your computer, behind sign-in, for you and the people you share it with.</p>
+<div class="actions">
+<a class="button primary" href="#start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>Get started</a>
+<a class="button" href="#apps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></svg>Try the apps</a>
+</div>
+</div>
+
+<figure class="demo-wrap">
+<svg class="fly" viewBox="38 34 210 166" aria-hidden="true">
+  <g fill="#2A1E3F" stroke="#2A1E3F" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="2.5">
+      <path d="M186,126 C204,112 220,96 232,70"/>
+      <path d="M186,126 C206,117 224,105 240,88"/>
+      <path d="M186,126 C208,123 226,118 242,108"/>
+    </g>
+    <g fill="none" stroke-width="3">
+      <path d="M72,158 L62,174 L46,180"/>
+      <path d="M86,161 L91,178 L85,194"/>
+      <path d="M96,160 L108,177 L115,193"/>
+    </g>
+    <path d="M54,143 L44,134" fill="none" stroke-width="2.5"/>
+    <g class="wing">
+      <path d="M76,146 C86,112 100,76 120,40 C138,58 152,84 156,110 C142,126 120,138 100,146 Z" stroke-width="2"/>
+      <g fill="none" stroke="#FFF3D1" stroke-width="1.4" opacity="0.6">
+        <path d="M86,144 L119,48"/>
+        <path d="M90,144 L131,60"/>
+        <path d="M94,144 L142,76"/>
+        <path d="M98,144 L150,94"/>
+        <path d="M103,144 L152,110"/>
+      </g>
+    </g>
+    <circle cx="60" cy="150" r="9" stroke="none"/>
+    <ellipse cx="83" cy="151" rx="18" ry="12" stroke="none"/>
+    <g stroke="none">
+      <rect x="-6" y="-8" width="12" height="16" rx="3" transform="translate(106 152) rotate(-4)"/>
+      <rect x="-6" y="-7.5" width="12" height="15" rx="3" transform="translate(119.5 150.5) rotate(-7)"/>
+      <rect x="-6" y="-7" width="12" height="14" rx="3" transform="translate(133 148) rotate(-10)"/>
+      <rect x="-6" y="-6.5" width="12" height="13" rx="3" transform="translate(146 144.5) rotate(-14)"/>
+      <rect x="-5.5" y="-6" width="11" height="12" rx="3" transform="translate(158.5 140) rotate(-18)"/>
+      <rect x="-5" y="-5.5" width="10" height="11" rx="3" transform="translate(170 134.5) rotate(-22)"/>
+      <rect x="-5" y="-5" width="10" height="10" rx="3" transform="translate(181 128.5) rotate(-27)"/>
+    </g>
+    <circle cx="57" cy="147" r="3.2" fill="#FFF3D1" stroke="none"/>
+  </g>
+</svg>
+<video src="assets/demo.mp4" poster="assets/demo-poster.webp" width="1200" height="760" muted loop playsinline controls aria-label="Mayfly writing a lunch-splitting app, trying it, repairing it and running it behind sign-in" data-autoplay></video>
+</figure>
+</div>
+</header>
+
+<main>
+
+<section id="apps" class="wrap reveal" aria-labelledby="apps-title">
+<div class="apps">
+<div class="apps-text">
+<p class="eyebrow">Small apps for everyday life</p>
+<h2 id="apps-title">Tap one phone. Watch the other.</h2>
+<p class="lede">Each app runs on your computer and lets in only the people you choose.</p>
+<div class="tabs" role="group" aria-label="Example apps">
+<button class="tab" aria-pressed="true" data-app="baby-diary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8.5 14h7v5a2 2 0 0 1 -2 2h-3a2 2 0 0 1 -2 -2z"/><path d="M9 7.2c0 -2 1.2 -2.6 2.2 -3.2v-1a.8 .8 0 0 1 1.6 0v1c1 .6 2.2 1.2 2.2 3.2"/><rect x="7.5" y="7.2" width="9" height="2.4" rx="1"/><path d="M8.5 9.6v9.4a2 2 0 0 0 2 2h3a2 2 0 0 0 2 -2v-9.4"/><path d="M13 12.5h2.5M13 15.5h2.5M13 18.5h2.5"/></svg>baby-diary</button>
+<button class="tab" aria-pressed="false" data-app="shopping-list"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.6 6.2l12.9 .9l-.9 5.9h-12"/><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg>shopping-list</button>
+<button class="tab" aria-pressed="false" data-app="study-plan"><svg class="i" viewBox="0 0 64 64" style="stroke-width:4" aria-hidden="true"><path d="M32 18 C26 13 16 13 10 15 V50 C16 48 26 48 32 52 C38 48 48 48 54 50 V15 C48 13 38 13 32 18 Z"/><path d="M32 18 V52"/><path d="M16 25 H26 M16 32 H26 M16 39 H23"/><path class="accent" d="M38 32 L43 37 L50 27"/></svg>study-plan</button>
+</div>
+<ul class="pillars">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/></svg>Simple to make</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l18 0"/><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/></svg>Yours to keep</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 12l0 2.5"/></svg>Safe to share</li>
+</ul>
+</div>
+<div class="duo" data-phones>
+<div class="person"><div class="phone"><div class="screen" data-role="a"></div></div><p data-caption="a"></p></div>
+<div class="link" aria-hidden="true"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M3 19l18 0"/><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/></svg></span><span>Your computer</span><i class="beam"></i></div>
+<div class="person"><div class="phone"><div class="screen" data-role="b"></div></div><p data-caption="b"></p></div>
+</div>
+</div>
+</section>
+
+<section id="problem" class="wrap reveal" aria-labelledby="problem-title">
+<div class="head">
+<p class="eyebrow">The problem</p>
+<h2 id="problem-title">AI-built apps leak data and their hosts shut down</h2>
+</div>
+<div class="problem swipe">
+<div class="panel">
+<p class="num">1 in 10</p>
+<p class="lede">Lovable showcase projects exposed their data</p>
+<div class="tiles reveal" aria-hidden="true">
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span class="leak"><svg class="i shut" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg><svg class="i open" viewBox="0 0 24 24"><path d="M3 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M13 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+<span><svg class="i" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></span>
+</div>
+<p class="note">Source: <a href="https://mattpalmer.io/posts/statement-on-CVE-2025-48757/">CVE-2025-48757</a> · a scan of 1,645 projects · March 2025</p>
+</div>
+<div class="panel">
+<p class="num">Closures</p>
+<p class="lede">Hosts and app builders go away and take your apps with them</p>
+<ol class="timeline" data-timeline>
+<li data-date="2025-07-08"><time>Jul 2025</time><a href="https://blog.glitch.com/post/changes-are-coming-to-glitch/">Glitch</a><span class="what">No more hosting</span></li>
+<li data-date="2026-08-31"><time>Aug 2026</time><a href="https://github.blog/changelog/2026-08-04-upcoming-deprecation-of-github-spark-on-github-com/">GitHub Spark</a><span class="what">No more editor*</span></li>
+<li data-date="2027-01-10"><time>Jan 2027</time><a href="https://blog.val.town/winding-down">Val Town</a><span class="what">No more service</span></li>
+<li data-date="2027-03-22"><time>Mar 2027</time><a href="https://firebase.google.com/docs/studio/migrating-project">Firebase Studio</a><span class="what">No more editor*</span></li>
+</ol>
+<p class="note">* Hosting continues but owners need another tool to edit</p>
+</div>
+</div>
+</section>
+
+<section id="how" class="wrap reveal" aria-labelledby="how-title">
+<div class="head">
+<p class="eyebrow">How it works</p>
+<h2 id="how-title">The model writes the app. Mayfly does the rest.</h2>
+<p class="lede">A small model is enough for a small app, because it only writes the routes.</p>
+</div>
+<div class="split swipe">
+<figure class="code">
+<header><span class="chip">routes.ts</span><p>Written by a small model</p></header>
+<pre><code><span class="k">import</span> { <span class="t">Hono</span> } <span class="k">from</span> <span class="s">"hono"</span>;
+<span class="k">import type</span> { <span class="t">Env</span> } <span class="k">from</span> <span class="s">"./runtime/env.ts"</span>;
+
+<span class="k">export const</span> records = { <span class="s">"feed:"</span>: { side: <span class="s">"string"</span>, at: <span class="s">"number"</span> } };
+
+<span class="k">const</span> app = <span class="k">new</span> <span class="t">Hono</span>&lt;<span class="t">Env</span>&gt;();
+app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; {
+  <span class="k">const</span> { side } = <span class="k">await</span> c.req.parseBody();
+  <span class="k">const</span> at = Date.now();
+  c.get(<span class="s">"store"</span>).set(<span class="s">`feed:${at}`</span>, { side: String(side), at });
+  <span class="k">return</span> c.redirect(<span class="s">"/"</span>);
+});
+<span class="c">// …and a page at "/" with a link to sign out</span>
+<span class="k">export default</span> app;</code></pre>
+</figure>
+<div class="duties">
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0"/><path d="M15 9h.01"/></svg><h3>Sign-in</h3><p>oauth2-proxy stands in front of every app</p></div>
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg><h3>Access by person</h3><p>Each app lets in only the people you pick</p></div>
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg><h3>Record checks</h3><p>The store refuses records that don't fit</p></div>
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg><h3>Trial before deploy</h3><p>Each version must pass a trial without network access</p></div>
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg><h3>Undo and backups</h3><p>Data copies from before the last three deploys</p></div>
+<div class="duty"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 12l0 2.5"/></svg><h3>Container settings</h3><p>Non-root and read-only with no Linux capabilities</p></div>
+</div>
+</div>
+</section>
+
+<section id="computer" class="wrap reveal" aria-labelledby="computer-title">
+<div class="hood">
+<div class="hood-text">
+<p class="eyebrow">Under the hood</p>
+<h2 id="computer-title">Your apps run on your computer</h2>
+<div class="flows" role="group" aria-label="Show a path">
+<button class="button small" aria-pressed="true" data-flow="browser"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4v4"/></svg>Your browser</button>
+<button class="button small" aria-pressed="false" data-flow="phone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg>Your phone</button>
+<button class="button small" aria-pressed="false" data-flow="make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg>A new app</button>
+</div>
+<p class="flow-says" aria-live="polite" data-flow-says>Sign-in stands in front of every app</p>
+<p class="note">Model calls include your requests, attachments and code</p>
+</div>
+<div class="scroll">
+<svg class="arch" data-flow="browser" viewBox="0 0 1664 632" role="img" aria-label="Your browser opens each app through its sign-in, inside one Podman pod per app with the app and its data. Your phone reaches the same sign-in through Tailscale. Mayfly calls the model and deploys the apps and accounts.">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2A1E3F"/></marker>
+    <marker id="head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#B8324A"/></marker>
+  </defs>
+  <rect class="area" x="230" y="0" width="1434" height="632" rx="28"/>
+  <text class="label" x="262" y="50">YOUR COMPUTER</text>
+  <rect class="podman" x="600" y="40" width="1040" height="568" rx="24"/>
+  <image href="assets/podman.png" x="630" y="52" width="36" height="36"/>
+  <text class="label" x="678" y="79">PODMAN</text>
+  <rect class="pod" x="630" y="96" width="980" height="218" rx="20"/>
+  <text class="label" x="654" y="133">ONE POD PER APP</text>
+
+  <g class="node" data-in="phone"><rect x="0" y="320" width="180" height="140" rx="16"/><svg class="i" x="68" y="346" width="44" height="44" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg><text x="90" y="425">Phone</text></g>
+  <g class="node" data-in="make"><title>OpenAI or compatible</title><rect x="0" y="476" width="180" height="140" rx="16"/><image href="assets/openai.png" x="68" y="502" width="44" height="44"/><text x="90" y="581">Model</text></g>
+  <g class="node" data-in="browser"><rect x="280" y="150" width="180" height="140" rx="16"/><svg class="i" x="348" y="176" width="44" height="44" viewBox="0 0 24 24"><path d="M4 8h16"/><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4v4"/></svg><text x="370" y="255">Browser</text></g>
+  <g class="node" data-in="phone"><title>Tailscale Serve</title><rect x="280" y="320" width="180" height="140" rx="16"/><image href="assets/tailscale.png" x="348" y="346" width="44" height="44"/><text x="370" y="425">Tailscale</text></g>
+  <g class="node gold" data-in="make"><title>Podman Desktop extension</title><rect x="280" y="476" width="180" height="140" rx="16"/><image href="assets/logo.svg" x="348" y="502" width="44" height="44"/><text x="370" y="581">Mayfly</text></g>
+  <g class="node" data-in="browser phone"><title>oauth2-proxy</title><rect x="670" y="150" width="200" height="140" rx="16"/><image href="assets/oauth2-proxy.png" x="748" y="176" width="44" height="44"/><text x="770" y="255">Sign-in</text></g>
+  <g class="node" data-in="browser phone make"><title>Hono on Node.js</title><rect x="1020" y="150" width="200" height="140" rx="16"/><image href="assets/hono.png" x="1098" y="176" width="44" height="44"/><text x="1120" y="255">Your app</text></g>
+  <g class="node" data-in="browser phone"><title>SQLite</title><rect x="1370" y="150" width="200" height="140" rx="16"/><image href="assets/sqlite-wide.png" x="1420.5" y="176" width="99" height="44"/><text x="1470" y="255">Data</text></g>
+  <g class="node" data-in="browser phone make"><title>Dex</title><rect x="670" y="350" width="200" height="140" rx="16"/><image href="assets/dex.png" x="748" y="376" width="44" height="44"/><text x="770" y="455">Accounts</text></g>
+
+  <g marker-end="url(#head)">
+    <path class="wire" data-in="browser" d="M460 220 H670"/>
+    <path class="wire" data-in="browser phone" d="M870 220 H1020"/>
+    <path class="wire" data-in="browser phone" d="M1220 220 H1370"/>
+    <path class="wire" data-in="browser phone" d="M770 290 V350" marker-start="url(#head)"/>
+    <path class="wire" data-in="make" d="M280 546 H180"/>
+    <path class="wire" data-in="phone" d="M180 390 H280"/>
+    <path class="wire" data-in="phone" d="M460 390 H565 V260 H670"/>
+  </g>
+  <g marker-end="url(#head-rose)">
+    <path class="wire rose" data-in="make" d="M460 546 H1120 V314"/>
+    <path class="wire rose" data-in="make" d="M770 546 V490"/>
+  </g>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="why" class="wrap reveal" aria-labelledby="why-title">
+<div class="head">
+<p class="eyebrow">Why Mayfly</p>
+<h2 id="why-title">Every alternative gives something up</h2>
+</div>
+<div class="scroll">
+<table class="compare">
+<thead><tr><td></td><th scope="col">Code</th><th scope="col">App hosting</th><th scope="col">Sign-in</th><th scope="col">Costs</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="chip">Lovable</span></th><td>Exportable</td><td>Hosted or self-hosted</td><td>App + backend</td><td>Credits + hosting</td></tr>
+<tr><th scope="row"><span class="chip">Dyad</span></th><td>Local files</td><td>Local preview or your chosen host</td><td>App + backend</td><td>Model + hosting</td></tr>
+<tr class="us"><th scope="row"><span class="chip light">Mayfly</span></th><td>Local routes</td><td>Your computer</td><td>Fixed proxy outside app</td><td>Model usage</td></tr>
+</tbody>
+</table>
+</div>
+<p class="awake"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>Your computer has to stay awake</p>
+<p class="note sources">Sources: <a href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable hosting docs</a> · <a href="https://www.dyad.sh/">Dyad docs</a> · <a href="https://github.com/JGalego/mayfly#the-contract">Mayfly contract</a></p>
+</section>
+
+</main>
+
+<section class="close" id="start" aria-labelledby="start-title">
+<div class="sun" aria-hidden="true"></div>
+<div class="wrap">
+<img src="assets/logo.svg" width="112" height="112" alt="">
+<h2 id="start-title">Here for a day, built to stay.</h2>
+<p class="lede">Try it with one app you already need</p>
+<div class="install">
+<p>In Podman Desktop open Extensions, choose Install custom… and paste</p>
+<div class="copy"><code data-copy-text>ghcr.io/jgalego/mayfly-extension:0.4.0</code><button class="button small" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><span>Copy</span></button></div>
+<p class="note">You need Podman Desktop and an OpenAI key or compatible model</p>
+</div>
+<div class="actions">
+<a class="button primary" href="https://github.com/JGalego/mayfly#use-it"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Read the guide</a>
+<a class="button" href="https://github.com/JGalego/mayfly"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>GitHub</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap note">
+<a class="brand" href="#top"><img src="assets/logo.svg" alt="">Mayfly</a>
+<p>Icons by <a href="https://tabler.io/icons">Tabler</a> · Logos are their owners' trademarks</p>
+</div>
+</footer>
+
+</body>
+</html>

@@ -249,7 +249,8 @@ h2.eyebrow { font-family: inherit; line-height: 1.5; }
 
 /* The alternatives, a row each, Mayfly's row in gold. */
 .compare { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; }
-.compare :is(th, td) { padding: clamp(8px, 2.2svh, 18px) 16px; text-align: center; vertical-align: middle; }
+.compare :is(th, td) { padding: clamp(8px, 2.2svh, 18px) 16px; text-align: center; vertical-align: middle; white-space: nowrap; }
+.compare td.wrap { white-space: normal; }
 .compare thead th { color: var(--ink); font-weight: 800; }
 .compare tbody :is(th, td) { border-top: 2px solid var(--line); }
 .compare tbody th { text-align: left; }
@@ -258,6 +259,7 @@ h2.eyebrow { font-family: inherit; line-height: 1.5; }
 .compare .us td:last-child { border-radius: 0 16px 16px 0; }
 .awake { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: clamp(14px, 4svh, 36px); color: var(--ink); font-weight: 700; }
 .sources { margin-top: 10px; text-align: center; }
+.sources a, .nowrap { white-space: nowrap; }
 
 /* The close: dusk again, and how to start. */
 .close { position: relative; overflow: hidden; background: var(--dusk); color: var(--ink); }
@@ -333,6 +335,7 @@ footer .brand img { width: 24px; height: 24px; }
   .swipe { display: flex; gap: 12px; margin-inline: -16px; padding: 2px 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { flex: 0 0 86%; scroll-snap-align: center; }
+  .split { align-items: start; }
   .num { font-size: 2.25rem; }
   .panel { gap: 8px; padding: 14px 16px; }
   .panel .lede { font-size: 0.9375rem; }

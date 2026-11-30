@@ -79,7 +79,7 @@ const APPS = {
         return [h('h5', {}, 'Log a feed'), h('div', { class: 'row2' }, log('left', 'Left'), log('right', 'Right')), h('h5', {}, 'Today'), list];
       }
       const last = state.feeds[0];
-      return [h('div', { class: 'big', 'data-key': last.id }, h('h5', {}, 'Last feed'), h('strong', {}, ago(last.at)), `${last.side} side at ${clock(last.at)}`), h('h5', {}, 'Today'), list];
+      return [h('div', { class: 'big', 'data-key': last.id }, h('h5', {}, 'Last feed'), h('strong', {}, ago(last.at)), `${last.side} side at `, h('span', { class: 'nowrap' }, clock(last.at))), h('h5', {}, 'Today'), list];
     },
   },
   'shopping-list': {

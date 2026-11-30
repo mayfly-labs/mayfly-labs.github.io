@@ -158,7 +158,7 @@
 </div>
 <div class="split swipe">
 <figure class="code">
-<header><span class="chip">routes.ts</span><p>Written by a small model</p></header>
+<header><span class="chip">routes.ts</span><p><span class="ph">Written by</span> <span class="ph">a small model</span></p></header>
 <pre><code><span class="k">import</span> { <span class="t">Hono</span> } <span class="k">from</span> <span class="s">"hono"</span>;
 <span class="k">import type</span> { <span class="t">Env</span> } <span class="k">from</span> <span class="s">"./runtime/env.ts"</span>;
 
@@ -249,9 +249,9 @@ app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; 
 <table class="compare">
 <thead><tr><td></td><th scope="col">Code</th><th scope="col">App hosting</th><th scope="col">Sign-in</th><th scope="col">Costs</th></tr></thead>
 <tbody>
-<tr><th scope="row"><span class="chip">Lovable</span></th><td>Exportable</td><td>Hosted or self-hosted</td><td>App + backend</td><td>Credits + hosting</td></tr>
-<tr><th scope="row"><span class="chip">Dyad</span></th><td>Local files</td><td>Local preview or your chosen host</td><td>App + backend</td><td>Model + hosting</td></tr>
-<tr class="us"><th scope="row"><span class="chip light">Mayfly</span></th><td>Local routes</td><td>Your computer</td><td>Fixed proxy outside app</td><td>Model usage</td></tr>
+<tr><th scope="row"><span class="chip">Lovable</span></th><td>Exportable</td><td class="wrap"><span class="ph">Hosted or</span> <span class="ph">self-hosted</span></td><td>App + backend</td><td>Credits + hosting</td></tr>
+<tr><th scope="row"><span class="chip">Dyad</span></th><td>Local files</td><td class="wrap"><span class="ph">Local preview</span> <span class="ph">or your chosen host</span></td><td>App + backend</td><td>Model + hosting</td></tr>
+<tr class="us"><th scope="row"><span class="chip light">Mayfly</span></th><td>Local routes</td><td>Your computer</td><td class="wrap"><span class="ph">Fixed proxy</span> <span class="ph">outside app</span></td><td>Model usage</td></tr>
 </tbody>
 </table>
 </div>
@@ -268,7 +268,7 @@ app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; 
 <h2 id="start-title"><span class="ph">Here for a day,</span> <span class="ph">built to stay.</span></h2>
 <p class="lede">Try it with one app you already need</p>
 <div class="install">
-<p>In Podman Desktop, open Extensions, choose Install custom… and paste</p>
+<p><span class="ph">In Podman Desktop,</span> <span class="ph">open Extensions ></span> <span class="ph">Install custom… and paste</span></p>
 <div class="copy"><code data-copy-text>ghcr.io/jgalego/mayfly-extension:0.4.0</code><button class="button small" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><span>Copy</span></button></div>
 </div>
 <div class="actions">

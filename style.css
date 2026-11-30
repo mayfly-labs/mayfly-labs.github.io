@@ -104,7 +104,8 @@ h2.eyebrow { font-family: inherit; line-height: 1.5; }
 
 /* The recording, with the mayfly perched on top, as tall as the screen allows. */
 .demo-wrap { --fly: clamp(56px, 13svh, 130px); position: relative; justify-self: center; width: fit-content; max-width: 100%; margin-top: calc(var(--fly) * 0.72); }
-.fly { position: absolute; top: calc(var(--fly) * -0.76); right: 40px; width: var(--fly); pointer-events: none; }
+/* The mayfly perches on the recording's top edge, at --at along it (0 is the left end), facing the way it last flew. */
+.fly { --at: 0.94; --face: 1; position: absolute; top: calc(var(--fly) * -0.76); left: calc(var(--at) * (100% - var(--fly))); width: var(--fly); transform: scaleX(var(--face)); }
 .wing { transform-box: fill-box; transform-origin: 15% 100%; }
 .demo-wrap video { width: auto; max-width: 100%; max-height: calc(100svh - var(--nav) - 2 * var(--pad) - 30px - var(--fly) * 0.72); border-radius: 18px; box-shadow: 0 40px 80px -30px rgb(42 30 63 / 0.55), 0 0 0 1px rgb(42 30 63 / 0.06); background: var(--card); }
 /* Play and Pause sit in the middle and show only on hover or keyboard focus, so the recording stays clear. */

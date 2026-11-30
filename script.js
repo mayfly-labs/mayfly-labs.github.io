@@ -223,6 +223,65 @@ function architecture() {
   }));
 }
 
+// Hovering over the mayfly (or tapping it) sends it off: it flies a smooth arc above the recording and lands
+// somewhere else on its top edge, facing the way it flew. It stays put for visitors who asked for less motion.
+function mayfly() {
+  const fly = document.querySelector('.fly');
+  const wing = fly?.querySelector('.wing');
+  if (!fly || !wing || reducedMotion || !fly.animate) return;
+  let at = 0.94;
+  let face = 1; // 1 faces left, as drawn; -1 faces right.
+  let flying = false;
+
+  // A point on the flight at t in 0..1: steady across, a cubic curve up and over, and a small bob that fades in and out.
+  const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+  function point(t, dx, lift, bob) {
+    const u = 1 - t;
+    const x = dx * t;
+    const y = 3 * u * u * t * (-lift * 1.35) + 3 * u * t * t * (-lift * 1.35) + Math.sin(t * Math.PI * 3) * bob * Math.sin(t * Math.PI);
+    return [x, y];
+  }
+
+  function takeOff() {
+    if (flying) return;
+    flying = true;
+    let to;
+    do to = 0.04 + Math.random() * 0.92; while (Math.abs(to - at) < 0.33);
+    const size = fly.getBoundingClientRect().width;
+    const dx = (to - at) * (fly.parentElement.clientWidth - size);
+    const lift = size * 0.9 + Math.abs(dx) * 0.1;
+    face = dx < 0 ? 1 : -1;
+
+    // Sample the curve finely so the compositor plays it at an even pace; the body pitches with its climb and dive.
+    const steps = 60;
+    const frames = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = ease(i / steps);
+      const [x, y] = point(t, dx, lift, size * 0.03);
+      const [x2, y2] = point(Math.min(1, t + 0.01), dx, lift, size * 0.03);
+      const climb = Math.atan2(-(y2 - y), Math.abs(x2 - x) || 1) * 180 / Math.PI;
+      const pitch = Math.max(-18, Math.min(18, climb * 0.5)) * Math.sin(Math.PI * i / steps);
+      frames.push({ transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${(pitch * face).toFixed(2)}deg) scaleX(${face})` });
+    }
+
+    const flap = wing.animate(
+      [{ transform: 'rotate(0deg) scaleY(1)' }, { transform: 'rotate(-14deg) scaleY(0.3)' }],
+      { duration: 60, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    const path = fly.animate(frames, { duration: 1700 + Math.abs(dx) * 1.3, easing: 'linear', fill: 'forwards' });
+    path.onfinish = () => {
+      // Settle at the new perch, then let the flight go so the perch holds through resizes.
+      at = to;
+      fly.style.setProperty('--at', at);
+      fly.style.setProperty('--face', face);
+      path.cancel();
+      setTimeout(() => { flap.cancel(); flying = false; }, 180);
+    };
+  }
+
+  fly.addEventListener('pointerenter', takeOff);
+  fly.addEventListener('click', takeOff);
+}
+
 // Plays the recording while it's on screen, unless the visitor paused it or asked for less motion.
 function demoVideo() {
   const video = document.querySelector('video[data-autoplay]');
@@ -279,5 +338,6 @@ navOnScroll();
 phones();
 architecture();
 demoVideo();
+mayfly();
 copyInstall();
 markToday();

@@ -321,6 +321,38 @@ function demoVideo() {
   video.addEventListener('webkitendfullscreen', () => show(video.paused));
 }
 
+// The left and right arrow keys step back and forth a section, like slides.
+// They leave alone anything that uses the arrows itself: text fields, sideways scrollers, and full screen.
+function arrowKeys() {
+  const sections = [...new Set(document.querySelectorAll('#top, main > section, .close'))];
+  const nav = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  let aim = null;
+  let settle;
+  // Where a section starts on the page, leaving out the slide-up it does while it is revealed.
+  const top = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.fullscreenElement) return;
+    for (let el = event.target; el instanceof Element && el !== document.documentElement; el = el.parentElement) {
+      if (el.matches('input, textarea, select, [contenteditable], video')) return;
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+    }
+    // The section in view is the last one whose top has reached just under the nav,
+    // unless a press is still scrolling: then quick presses count on from where that one is going.
+    let here = aim;
+    if (here === null) {
+      here = 0;
+      sections.forEach((section, i) => { if (top(section) <= scrollY + nav() + 2) here = i; });
+    }
+    aim = Math.max(0, Math.min(sections.length - 1, here + step));
+    event.preventDefault();
+    scrollTo({ top: top(sections[aim]) - nav() });
+    clearTimeout(settle);
+    settle = setTimeout(() => { aim = null; }, 1200);
+  });
+  addEventListener('scrollend', () => { clearTimeout(settle); aim = null; });
+}
+
 function copyInstall() {
   const button = document.querySelector('[data-copy]');
   const code = document.querySelector('[data-copy-text]');
@@ -350,6 +382,7 @@ function markToday() {
 
 revealOnScroll();
 navOnScroll();
+arrowKeys();
 phones();
 architecture();
 demoVideo();

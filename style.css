@@ -354,4 +354,9 @@ footer .brand img { width: 24px; height: 24px; }
   .flows .button { padding: 6px 10px; font-size: 0.8125rem; gap: 6px; }
   .arch { min-width: 700px; }
   .close .actions .button { padding-inline: 16px; }
+  /* The install command wraps after its owner instead of being cut off; the copy button keeps its word. */
+  .copy { flex-wrap: wrap; }
+  .copy code { min-width: min-content; font-size: 0.8125rem; white-space: normal; line-height: 1.4; }
+  .copy .button { min-width: 5.6em; justify-content: center; margin-left: auto; padding: 6px 12px; }
+  .copy .button .i { display: none; }
 }

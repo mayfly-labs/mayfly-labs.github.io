@@ -191,15 +191,15 @@ app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; 
 <p class="eyebrow">Under the hood</p>
 <h2 id="computer-title"><span class="ph">Your apps run</span> <span class="ph">on your computer</span></h2>
 <div class="flows" role="group" aria-label="Show a path">
-<button class="button small" aria-pressed="true" data-flow="make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg>New app</button>
+<button class="button small" aria-pressed="false" data-flow="make"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg>New app</button>
 <button class="button small" aria-pressed="false" data-flow="browser"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4v4"/></svg>Your browser</button>
 <button class="button small" aria-pressed="false" data-flow="phone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg>Your phone</button>
 </div>
-<p class="flow-says" aria-live="polite" data-flow-says><span class="ph">Mayfly asks the model</span> <span class="ph">and deploys what passes</span></p>
+<p class="flow-says" aria-live="polite" data-flow-says>Pick a path to follow it</p>
 <p class="note">Model calls include your requests, attachments and code</p>
 </div>
 <div class="scroll">
-<svg class="arch" data-flow="make" viewBox="0 0 1664 632" role="img" aria-label="Your browser opens each app through its sign-in, inside one Podman pod per app with the app and its data. Your phone reaches the same sign-in through Tailscale. Mayfly calls the model and deploys the apps and accounts.">
+<svg class="arch" viewBox="0 0 1664 632" role="img" aria-label="Your browser opens each app through its sign-in, inside one Podman pod per app with the app and its data. Your phone reaches the same sign-in through Tailscale. Mayfly calls the model and deploys the apps and accounts.">
   <defs>
     <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2A1E3F"/></marker>
     <marker id="head-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#B8324A"/></marker>
@@ -269,7 +269,7 @@ app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; 
 <p class="lede">Try it with one app you already need</p>
 <div class="install">
 <p><span class="ph">In Podman Desktop,</span> <span class="ph">open Extensions ></span> <span class="ph">Install custom… and paste</span></p>
-<div class="copy"><code data-copy-text>ghcr.io/jgalego/mayfly-extension:0.4.0</code><button class="button small" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><span>Copy</span></button></div>
+<div class="copy"><code data-copy-text>ghcr.io/jgalego/<wbr><span class="nowrap">mayfly-extension:0.4.0</span></code><button class="button small" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><span>Copy</span></button></div>
 </div>
 <div class="actions">
 <a class="button primary" href="https://github.com/JGalego/mayfly#use-it"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Read the guide</a>

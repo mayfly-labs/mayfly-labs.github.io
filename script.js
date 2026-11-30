@@ -202,8 +202,9 @@ function phones() {
   select(current);
 }
 
-// Each path's words, in phrases that keep to one line where there is room.
+// Each path's words, in phrases that keep to one line where there is room. With no path picked, the whole drawing shows.
 const FLOWS = {
+  none: ['Pick a path to follow it'],
   make: ['Mayfly asks the model', 'and deploys what passes'],
   browser: ['Sign-in stands in front', 'of every app'],
   phone: ['Your phone comes in', 'over Tailscale with HTTPS'],
@@ -213,10 +214,12 @@ function architecture() {
   const drawing = document.querySelector('.arch');
   const says = document.querySelector('[data-flow-says]');
   const buttons = document.querySelectorAll('button[data-flow]');
+  // One path at a time; pressing the picked one again puts the whole drawing back.
   buttons.forEach((button) => button.addEventListener('click', () => {
-    drawing.dataset.flow = button.dataset.flow;
-    says.replaceChildren(...FLOWS[button.dataset.flow].flatMap((phrase, i) => [i ? ' ' : '', h('span', { class: 'ph' }, phrase)]));
-    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    const flow = button.getAttribute('aria-pressed') === 'true' ? 'none' : button.dataset.flow;
+    if (flow === 'none') delete drawing.dataset.flow; else drawing.dataset.flow = flow;
+    says.replaceChildren(...FLOWS[flow].flatMap((phrase, i) => [i ? ' ' : '', h('span', { class: 'ph' }, phrase)]));
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.flow === flow)));
   }));
 }
 

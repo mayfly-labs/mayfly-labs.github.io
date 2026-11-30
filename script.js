@@ -304,6 +304,21 @@ function demoVideo() {
     else if (!paused) play();
   }, { threshold: 0.4 }).observe(video);
   show(reducedMotion);
+
+  // Full screen plays the recording on its own, with the browser's controls; on the way back the button follows whatever was chosen there.
+  const wide = document.querySelector('[data-wide]');
+  const enter = video.requestFullscreen ? () => video.requestFullscreen() : video.webkitEnterFullscreen && (() => video.webkitEnterFullscreen());
+  if (!wide || !enter) return;
+  wide.hidden = false;
+  wide.addEventListener('click', async () => {
+    try {
+      await enter();
+      if (!paused) play();
+    } catch { /* the browser said no; the recording stays where it is */ }
+  });
+  const back = () => { if (!document.fullscreenElement) show(video.paused); };
+  document.addEventListener('fullscreenchange', back);
+  video.addEventListener('webkitendfullscreen', () => show(video.paused));
 }
 
 function copyInstall() {

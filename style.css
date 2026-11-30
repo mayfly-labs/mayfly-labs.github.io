@@ -114,6 +114,13 @@ h2.eyebrow { font-family: inherit; line-height: 1.5; }
 .play:hover { scale: 1.05; }
 .play .i { fill: currentColor; stroke: none; }
 .play.playing .when-paused, .play:not(.playing) .when-playing { display: none; }
+/* Full screen sits in the bottom-right corner, shown with Play and Pause, and always on touch screens. */
+.wide { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(42 30 63 / 0.82); color: var(--paper); cursor: pointer; backdrop-filter: blur(6px); opacity: 0; transition: opacity 180ms, scale 140ms ease-out; }
+.wide[hidden] { display: none; }
+.demo-wrap:hover .wide, .wide:focus-visible { opacity: 1; }
+.wide:hover { scale: 1.08; }
+@media (hover: none) { .wide { opacity: 0.9; } }
+.demo-wrap video:fullscreen { border-radius: 0; box-shadow: none; background: #000; }
 
 /* Apps: the words and the choice of app beside two phones and the computer between them.
    The words keep the app names on one line; the phones take what is left, up to the height of the screen. */
@@ -319,6 +326,8 @@ footer .brand img { width: 24px; height: 24px; }
   .hero .button { padding-inline: 16px; }
   .demo-wrap { --fly: 56px; }
   .demo-wrap video { max-height: none; border-radius: 12px; }
+  .wide { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+  .wide .i { width: 18px; height: 18px; }
 
   .tabs { flex-wrap: wrap; justify-content: center; }
   .tab { padding: 6px 8px; font-size: 0.75rem; }

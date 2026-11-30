@@ -43,8 +43,11 @@ h1, h2 { font-family: var(--serif); font-weight: 600; color: var(--ink); text-wr
 h1 { font-size: clamp(2rem, min(1.2rem + 4.6vw, 9svh), 5.25rem); line-height: 1.02; letter-spacing: -0.03em; }
 h2 { font-size: clamp(1.75rem, min(1rem + 3vw, 6.5svh), 3.5rem); line-height: 1.08; letter-spacing: -0.02em; }
 h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink); }
-.eyebrow { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-deep); }
+.eyebrow { font-size: clamp(0.9375rem, 0.8rem + 0.35vw, 1.125rem); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-deep); }
+h2.eyebrow { font-family: inherit; line-height: 1.5; }
 .lede { font-size: clamp(1rem, min(0.9rem + 0.5vw, 2.9svh), 1.3125rem); line-height: 1.45; text-wrap: pretty; }
+/* A phrase stays on one line when there is room, so lines break where the words pause. */
+.ph { display: inline-block; }
 .note { font-size: 0.875rem; color: var(--muted); }
 .head { display: grid; justify-items: center; gap: clamp(6px, 1.4svh, 14px); max-width: 960px; margin: 0 auto clamp(14px, 4svh, 48px); text-align: center; }
 
@@ -76,7 +79,8 @@ h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink
 .brand { display: flex; align-items: center; gap: 10px; font: 600 1.5rem var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
 .brand img { width: 34px; height: 34px; }
 .nav-end { display: flex; align-items: center; gap: 28px; }
-.nav-end > a:not(.button) { font-weight: 700; color: var(--ink); text-decoration: none; }
+.nav-end > a:not(.button) { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.nav-end > a:not(.button) .i { color: var(--rose-deep); }
 .nav-end > a:not(.button):hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* The cover: a sky at dusk, a sun that sets as the page scrolls, and Mayfly at work. */
@@ -94,31 +98,39 @@ h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink
 .hero > .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: clamp(32px, 5vw, 72px); }
 .hero-text { display: grid; justify-items: start; gap: clamp(10px, 2.4svh, 22px); }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; background: rgb(255 253 248 / 0.6); font-size: 0.875rem; font-weight: 800; }
-.hero .lede { max-width: 34ch; color: var(--ink); }
+/* The lede is an inverted pyramid, so its type shrinks a little where the column is too narrow for the long first line. */
+.hero-text { container-type: inline-size; }
+.hero .lede { font-size: min(clamp(1rem, min(0.9rem + 0.5vw, 2.9svh), 1.3125rem), 100cqw / 23.5); color: var(--ink); }
 
 /* The recording, with the mayfly perched on top, as tall as the screen allows. */
 .demo-wrap { --fly: clamp(56px, 13svh, 130px); position: relative; justify-self: center; width: fit-content; max-width: 100%; margin-top: calc(var(--fly) * 0.72); }
 .fly { position: absolute; top: calc(var(--fly) * -0.76); right: 40px; width: var(--fly); pointer-events: none; }
 .wing { transform-box: fill-box; transform-origin: 15% 100%; }
 .demo-wrap video { width: auto; max-width: 100%; max-height: calc(100svh - var(--nav) - 2 * var(--pad) - 30px - var(--fly) * 0.72); border-radius: 18px; box-shadow: 0 40px 80px -30px rgb(42 30 63 / 0.55), 0 0 0 1px rgb(42 30 63 / 0.06); background: var(--card); }
+/* Play and Pause sit in the middle and show only on hover or keyboard focus, so the recording stays clear. */
+.play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border: 0; border-radius: 999px; background: rgb(42 30 63 / 0.82); color: var(--paper); font: inherit; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); opacity: 0; transition: opacity 180ms, scale 140ms ease-out; }
+.demo-wrap:hover .play, .play:focus-visible { opacity: 1; }
+.play:hover { scale: 1.05; }
+.play .i { fill: currentColor; stroke: none; }
+.play.playing .when-paused, .play:not(.playing) .when-playing { display: none; }
 
-/* Apps: the words and the choice of app beside two phones and the computer between them. */
-.apps { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 64px); }
+/* Apps: the words and the choice of app beside two phones and the computer between them.
+   The words keep the app names on one line; the phones take what is left, up to the height of the screen. */
+.apps { --phone-max: clamp(300px, calc(var(--screen) - 2 * var(--pad) - 24px), 540px); --link-w: clamp(56px, 6vw, 112px); --duo-gaps: 16px; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, calc(var(--phone-max) * 1.008 + var(--link-w) + var(--duo-gaps))); align-items: center; gap: clamp(24px, 3vw, 48px); }
 .apps-text { display: grid; justify-items: start; gap: var(--gap); }
-.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
-.tab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 0.9375rem var(--mono); cursor: pointer; transition: background 140ms, border-color 140ms; }
-.tab .i { width: 22px; height: 22px; stroke-width: 1.6; }
+.tabs { display: flex; gap: 8px; }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 0.9375rem var(--mono); white-space: nowrap; cursor: pointer; transition: background 140ms, border-color 140ms; }
+.tab .i { width: 20px; height: 20px; stroke-width: 1.6; }
 .tab[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
 .pillars { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--ink); font-weight: 800; }
 .pillars li { display: flex; align-items: center; gap: 10px; }
 .pillars .i { color: var(--rose-deep); }
 
-.duo { --phone-h: clamp(300px, calc(var(--screen) - 2 * var(--pad) - 48px), 540px); display: grid; grid-template-columns: auto clamp(56px, 8vw, 140px) auto; align-items: center; gap: 8px; }
-.person { display: grid; justify-items: center; gap: 8px; }
-.person p { font-size: 0.875rem; color: var(--ink); text-align: center; }
+.duo { container-type: inline-size; display: grid; grid-template-columns: auto var(--link-w) auto; justify-content: center; align-items: center; gap: calc(var(--duo-gaps) / 2); }
+.person { display: grid; justify-items: center; }
 
-/* A phone is drawn in em, so it scales from one font size set by its height. */
-.phone { width: calc(var(--phone-h) * 0.504); height: var(--phone-h); padding: 0.75em; border-radius: 2.8em; background: var(--ink); box-shadow: 0 30px 60px -28px rgb(42 30 63 / 0.6); font-size: calc(var(--phone-h) / 36); }
+/* A phone is drawn in em, so it scales from one font size set by its height, which fits the room beside the words. */
+.phone { --phone-h: clamp(220px, min(var(--phone-max), (100cqw - var(--link-w) - var(--duo-gaps)) / 1.008), 540px); width: calc(var(--phone-h) * 0.504); height: var(--phone-h); padding: 0.75em; border-radius: 2.8em; background: var(--ink); box-shadow: 0 30px 60px -28px rgb(42 30 63 / 0.6); font-size: calc(var(--phone-h) / 36); }
 .screen { display: flex; flex-direction: column; height: 100%; border-radius: 2.1em; background: #fff; overflow: hidden; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.4; color: #1E1E24; }
 .statusbar { display: flex; justify-content: space-between; padding: 1em 1.8em 0.3em; font-size: 0.75em; font-weight: 700; }
 .appbar { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5em; padding: 0.6em 1.2em 0.7em; }
@@ -158,12 +170,18 @@ h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink
 
 /* The problem: one leak in ten, and hosts that close. */
 .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.panel { display: grid; align-content: start; gap: clamp(8px, 1.8svh, 18px); padding: clamp(16px, 3.6svh, 44px); border: 2px solid var(--line); border-radius: 28px; background: var(--card); }
+.panel { container-type: inline-size; display: grid; align-content: start; gap: clamp(8px, 1.8svh, 18px); padding: clamp(16px, 3.6svh, 44px); border: 2px solid var(--line); border-radius: 28px; background: var(--card); }
 .num { font-family: var(--serif); font-size: clamp(2.25rem, min(2.5rem + 3vw, 8svh), 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--rose-deep); }
-.panel .lede { color: var(--ink); font-weight: 700; }
-.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, 1.2svh, 10px); width: min(100%, clamp(200px, 42svh, 340px)); }
-.tiles span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 22%; background: var(--paper-2); color: var(--muted); transition: background 500ms, color 500ms, transform 500ms; }
-.tiles .i { width: 45%; height: 45%; stroke-width: 1.6; }
+.panel .lede { color: var(--ink); font-weight: 700; text-wrap: balance; }
+/* The tiles fill whatever room the card has, as tall as the card beside it. */
+.leaks { container-type: inline-size; grid-template-rows: auto auto minmax(clamp(110px, 18svh, 200px), 1fr) auto; align-content: stretch; }
+.tiles { --tile-gap: clamp(6px, 1.2svh, 12px); display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: var(--tile-gap); align-self: center; height: min(100%, (100cqw - 4 * var(--tile-gap)) / 5 * 2.5 + var(--tile-gap)); }
+/* In a narrow card, two tiles across and five down fill the room better than five across. */
+@container (max-width: 400px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); height: min(100%, (100cqw - var(--tile-gap)) / 2 * 5 + 4 * var(--tile-gap)); }
+}
+.tiles span { display: grid; place-items: center; border-radius: clamp(10px, 1.4vw, 18px); background: var(--paper-2); color: var(--muted); transition: background 500ms, color 500ms, transform 500ms; }
+.tiles .i { width: clamp(20px, 2.4vw, 34px); height: auto; aspect-ratio: 1; stroke-width: 1.6; }
 .tiles .leak .open { display: none; }
 .tiles.in .leak { background: var(--rose); color: #fff; transform: scale(1.08); transition-delay: 600ms; }
 .tiles.in .leak .open { display: block; }
@@ -176,12 +194,19 @@ h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink
 .timeline time { font: 0.875rem var(--mono); color: var(--muted); }
 .timeline a { font-weight: 800; }
 .timeline .what { font-size: 0.875rem; color: var(--muted); }
+.timeline time, .timeline a, .timeline .what { white-space: nowrap; }
+/* In a narrow card, what happened goes under the name instead of beside it. */
+@container (max-width: 400px) {
+  .timeline li { grid-template-columns: 76px 1fr; }
+  .timeline .what { grid-column: 2; }
+}
 .timeline li.past a { text-decoration-color: var(--rose); }
 .timeline .today { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
 .timeline .today::before { border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 5px rgb(255 154 82 / 0.25); }
 
 /* How it works: the model's one file beside what Mayfly does. */
-.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(16px, 2.5vw, 32px); align-items: start; }
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(16px, 2.5vw, 32px); align-items: stretch; }
+.split .duties { grid-auto-rows: 1fr; }
 .code { border-radius: 20px; background: var(--ink); color: #F1E8DA; box-shadow: 0 30px 60px -30px rgb(42 30 63 / 0.6); overflow: hidden; }
 .code header { display: flex; align-items: center; gap: 10px; padding: clamp(8px, 1.8svh, 14px) 20px; border-bottom: 1px solid rgb(255 255 255 / 0.08); font-size: 0.875rem; }
 .code header .chip { background: rgb(255 255 255 / 0.1); color: #F1E8DA; }
@@ -195,15 +220,16 @@ h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; color: var(--ink
 .duty { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 2px 12px; padding: clamp(10px, 2.2svh, 20px); border: 2px solid var(--line); border-radius: 18px; background: var(--card); transition: transform 160ms ease-out, border-color 160ms; }
 .duty:hover { transform: translateY(-3px); border-color: var(--orange); }
 .duty .i { grid-row: span 2; width: 28px; height: 28px; stroke-width: 1.6; color: var(--ink); }
-.duty p { font-size: 0.875rem; line-height: 1.4; }
+.duty p { font-size: 0.875rem; line-height: 1.4; text-wrap: balance; }
 
 /* The architecture: pick a path and the rest of the drawing steps back. */
-.hood { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); align-items: center; gap: clamp(24px, 3vw, 48px); }
+.hood { display: grid; grid-template-columns: minmax(240px, 400px) minmax(0, 1fr); align-items: center; gap: clamp(24px, 3vw, 48px); }
 .hood-text { display: grid; justify-items: start; gap: var(--gap); }
+.hood h2 { font-size: clamp(1.75rem, min(1rem + 3vw, 6.5svh), 2.875rem); }
 .flows { display: grid; gap: 10px; }
 .flows .button { justify-content: flex-start; }
 .flows .button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.flow-says { min-height: 3em; font-weight: 700; color: var(--ink); }
+.flow-says { text-wrap: balance; min-height: 3em; font-weight: 700; color: var(--ink); }
 .scroll { overflow-x: auto; }
 .arch { display: block; width: 100%; height: auto; max-height: calc(var(--screen) - 2 * var(--pad)); color: var(--ink); font-family: 'Nunito Sans', Arial, sans-serif; }
 .arch .area { fill: var(--paper-2); }
@@ -258,18 +284,24 @@ footer .brand img { width: 24px; height: 24px; }
   .sun, .arch .wire, .beam, .flash { animation: none !important; }
 }
 
+/* Apps on narrower screens: the phones go under the words, so they keep their size. */
+@media (max-width: 1000px) {
+  .apps { --phone-max: clamp(300px, calc(var(--screen) - 2 * var(--pad) - 220px), 540px); grid-template-columns: minmax(0, 1fr); }
+  .apps-text { justify-items: center; text-align: center; }
+  .tabs { justify-content: center; }
+  .pillars { display: none; }
+}
+
 /* Tablets: one column, with the drawing under its words. */
 @media (max-width: 900px) {
-  .hero > .wrap, .apps, .hood { grid-template-columns: minmax(0, 1fr); }
+  .hero > .wrap, .hood { grid-template-columns: minmax(0, 1fr); }
   .demo-wrap { --fly: clamp(56px, 8svh, 90px); }
   .demo-wrap video { max-height: calc(100svh - var(--nav) - 2 * var(--pad) - 30px - var(--fly) * 0.72 - 400px); }
   .hero .lede { max-width: 52ch; }
   .nav-end > a:not(.button) { display: none; }
   .sun { width: 120vw; right: -40vw; bottom: -40vw; }
-  .apps-text, .hood-text { justify-items: center; text-align: center; }
-  .apps .tabs { justify-content: center; }
-  .pillars, .hood .note { display: none; }
-  .duo { justify-content: center; --phone-h: clamp(300px, calc(var(--screen) - 2 * var(--pad) - 260px), 540px); }
+  .hood-text { justify-items: center; text-align: center; }
+  .hood .note { display: none; }
   .flows { display: flex; flex-wrap: wrap; justify-content: center; }
   .flow-says { min-height: 0; }
   .arch { min-width: 760px; }
@@ -279,18 +311,17 @@ footer .brand img { width: 24px; height: 24px; }
 @media (max-width: 680px) {
   :root { --pad: clamp(12px, 3svh, 28px); }
   .wrap { width: min(100% - 32px, 1160px); }
-  .hero .lede, .apps .lede { display: none; }
+  .hero .lede { display: none; }
   .hero > .wrap { gap: var(--gap); }
   .hero .button { padding-inline: 16px; }
   .demo-wrap { --fly: 56px; }
   .demo-wrap video { max-height: none; border-radius: 12px; }
 
-  .tab { padding: 6px 10px; font-size: 0.75rem; }
+  .tabs { flex-wrap: wrap; justify-content: center; }
+  .tab { padding: 6px 8px; font-size: 0.75rem; }
   .tab .i { display: none; }
-  .duo { --phone-h: clamp(260px, min(calc((100vw - 68px) * 0.992), calc(var(--screen) - 2 * var(--pad) - 210px)), 540px); grid-template-columns: auto 24px auto; gap: 4px; }
+  .apps { --phone-max: clamp(260px, calc(var(--screen) - 2 * var(--pad) - 180px), 540px); --link-w: 24px; --duo-gaps: 8px; }
   .phone { font-size: calc(var(--phone-h) / 31); }
-  .person p { font-size: 0.75rem; }
-  .person .chip { font-size: 0.6875rem; padding: 2px 6px; }
   .link > span:not(.badge) { display: none; }
   .link::before { top: 13px; }
   .link .badge { width: 28px; height: 28px; border-width: 1.5px; }

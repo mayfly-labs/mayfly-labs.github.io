@@ -62,8 +62,8 @@ const APPS = {
   'baby-diary': {
     accent: '#D6336C',
     people: {
-      a: { name: 'Ana', email: 'ana@mayfly.local', does: 'logs feeds' },
-      b: { name: 'Bo', email: 'bo@mayfly.local', does: 'sees them' },
+      a: { name: 'Ana' },
+      b: { name: 'Bo' },
     },
     start: (now) => ({ feeds: [{ id: 'f2', at: now - 2.1 * 3600e3, side: 'left' }, { id: 'f1', at: now - 5.3 * 3600e3, side: 'right' }] }),
     apply(state, change) {
@@ -85,8 +85,8 @@ const APPS = {
   'shopping-list': {
     accent: '#2F9E44',
     people: {
-      a: { name: 'Ana', email: 'ana@mayfly.local', does: 'ticks things off' },
-      b: { name: 'Bo', email: 'bo@mayfly.local', does: 'adds what is missing' },
+      a: { name: 'Ana' },
+      b: { name: 'Bo' },
     },
     start: () => ({ items: [
       { id: 'i1', name: 'Oat milk', by: 'Bo', done: false },
@@ -123,8 +123,8 @@ const APPS = {
   'study-plan': {
     accent: '#4263EB',
     people: {
-      a: { name: 'Leo', email: 'leo@mayfly.local', does: 'ticks off the week' },
-      b: { name: 'Ana', email: 'ana@mayfly.local', does: 'looks in' },
+      a: { name: 'Leo' },
+      b: { name: 'Ana' },
     },
     start: () => ({ tasks: [
       { id: 't1', day: 'Mon', name: 'Maths worksheet', done: true },
@@ -158,7 +158,6 @@ const APPS = {
 function phones() {
   const root = document.querySelector('[data-phones]');
   const screens = { a: root.querySelector('[data-role="a"]'), b: root.querySelector('[data-role="b"]') };
-  const captions = { a: root.querySelector('[data-caption="a"]'), b: root.querySelector('[data-caption="b"]') };
   const beam = root.querySelector('.beam');
   const buttons = document.querySelectorAll('button[data-app]');
   const state = Object.fromEntries(Object.entries(APPS).map(([name, app]) => [name, app.start(Date.now())]));
@@ -196,21 +195,18 @@ function phones() {
   function select(name) {
     current = name;
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.app === name)));
-    for (const role of ['a', 'b']) {
-      const person = APPS[name].people[role];
-      captions[role].replaceChildren(h('span', { class: 'chip light' }, person.email), ` ${person.does}`);
-      render(role);
-    }
+    for (const role of ['a', 'b']) render(role);
   }
 
   buttons.forEach((button) => button.addEventListener('click', () => select(button.dataset.app)));
   select(current);
 }
 
+// Each path's words, in phrases that keep to one line where there is room.
 const FLOWS = {
-  browser: 'Sign-in stands in front of every app',
-  phone: 'Your phone comes in over Tailscale with HTTPS',
-  make: 'Mayfly asks the model and deploys what passes',
+  make: ['Mayfly asks the model', 'and deploys what passes'],
+  browser: ['Sign-in stands in front', 'of every app'],
+  phone: ['Your phone comes in', 'over Tailscale with HTTPS'],
 };
 
 function architecture() {
@@ -219,18 +215,33 @@ function architecture() {
   const buttons = document.querySelectorAll('button[data-flow]');
   buttons.forEach((button) => button.addEventListener('click', () => {
     drawing.dataset.flow = button.dataset.flow;
-    says.textContent = FLOWS[button.dataset.flow];
+    says.replaceChildren(...FLOWS[button.dataset.flow].flatMap((phrase, i) => [i ? ' ' : '', h('span', { class: 'ph' }, phrase)]));
     buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
   }));
 }
 
-function playWhenSeen() {
+// Plays the recording while it's on screen, unless the visitor paused it or asked for less motion.
+function demoVideo() {
   const video = document.querySelector('video[data-autoplay]');
-  if (reducedMotion) return;
+  const button = document.querySelector('[data-play]');
+  const label = button.querySelector('span');
+  let paused;
+  const show = (pause) => {
+    paused = pause;
+    button.classList.toggle('playing', !pause);
+    label.textContent = pause ? 'Play' : 'Pause';
+  };
+  const play = () => video.play().catch(() => show(true));
+  button.addEventListener('click', () => {
+    show(!paused);
+    if (paused) video.pause();
+    else play();
+  });
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) video.play().catch(() => {});
-    else video.pause();
+    if (!entry.isIntersecting) video.pause();
+    else if (!paused) play();
   }, { threshold: 0.4 }).observe(video);
+  show(reducedMotion);
 }
 
 function copyInstall() {
@@ -264,6 +275,6 @@ revealOnScroll();
 navOnScroll();
 phones();
 architecture();
-playWhenSeen();
+demoVideo();
 copyInstall();
 markToday();

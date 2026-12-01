@@ -353,19 +353,69 @@ function arrowKeys() {
   addEventListener('scrollend', () => { clearTimeout(settle); aim = null; });
 }
 
+// Copies the extension's image name, and says so for a moment over the button.
 function copyInstall() {
   const button = document.querySelector('[data-copy]');
   const code = document.querySelector('[data-copy-text]');
-  const label = button.querySelector('span');
+  const note = code.querySelector('.copy-note');
+  const said = button.getAttribute('aria-label');
+  // The name is the code's text without its button and note.
+  const name = () => {
+    const copy = code.cloneNode(true);
+    copy.querySelectorAll('button, .copy-note').forEach((el) => el.remove());
+    return copy.textContent;
+  };
+  let hide;
+  const tell = (words) => {
+    clearTimeout(hide);
+    note.textContent = words;
+    note.classList.add('shown');
+    hide = setTimeout(() => {
+      note.classList.remove('shown');
+      button.classList.remove('copied');
+      button.setAttribute('aria-label', said);
+    }, 2000);
+  };
   button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      label.textContent = 'Copied';
-      setTimeout(() => { label.textContent = 'Copy'; }, 2000);
-    } catch {
-      getSelection().selectAllChildren(code);
+    if (await copyText(name())) {
+      button.classList.add('copied');
+      button.setAttribute('aria-label', 'Copied');
+      tell('Copied');
+    } else {
+      // Only when the browser allows neither way: the name is selected, to copy by hand.
+      const range = document.createRange();
+      range.setStart(code, 0);
+      range.setEndBefore(button);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      tell('Selected: press Ctrl+C or ⌘C');
     }
   });
+}
+
+// The clipboard API needs a secure page and the browser's leave, which an editor's built-in browser
+// or a page over plain http may not give. Then an off-screen field is copied the older way,
+// so nothing on the page gets selected.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const back = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px; pointer-events: none;';
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0, text.length);
+    let done = false;
+    try { done = document.execCommand('copy'); } catch { done = false; }
+    field.remove();
+    getSelection().removeAllRanges();
+    back?.focus({ preventScroll: true });
+    return done;
+  }
 }
 
 // Marks the closures already past and puts today between them and the ones to come.

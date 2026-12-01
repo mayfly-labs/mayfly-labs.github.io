@@ -2,7 +2,7 @@
 
 The website for [Mayfly](https://github.com/JGalego/mayfly), served by GitHub Pages at https://mayfly-labs.dev.
 
-It's one static page with no build step. Run `python3 -m http.server 8765` here and open http://localhost:8765 to preview it.
+It's one static page with no build step. Run `just preview` and open http://localhost:8765 to preview it, or `just preview 9000` for another port. Without [just](https://github.com/casey/just), `python3 -m http.server 8765` does the same.
 
 The page loads nothing from other sites: fonts, logos and the demo are served from this repo.
 

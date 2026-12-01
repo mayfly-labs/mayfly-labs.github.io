@@ -268,13 +268,30 @@ app.post(<span class="s">"/feed"</span>, <span class="k">async</span> (c) =&gt; 
 <img src="assets/logo.svg" width="112" height="112" alt="">
 <h2 id="start-title"><span class="ph">Here for a day,</span> <span class="ph">built to stay.</span></h2>
 <p class="lede">Try it with one app you already need</p>
-<div class="install">
-<p><span class="ph">In Podman Desktop,</span> <span class="ph">open Extensions ></span> <span class="ph">Install custom… and paste</span></p>
-<div class="copy"><code data-copy-text>ghcr.io/jgalego/<wbr><span class="nowrap">mayfly-extension:0.4.0</span></code><button class="button small" type="button" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><span>Copy</span></button></div>
+<div class="ways">
+<article class="way pond" aria-labelledby="pond-title">
+<header><img src="assets/pond.svg" width="556" height="462" alt=""><div><h3 id="pond-title">Mayfly Pond</h3><p class="tagline">Because every little app needs a <s>pond</s> home</p></div></header>
+<ol class="steps">
+<li>Import it in <a href="https://www.virtualbox.org/">VirtualBox</a> or <a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">VMware</a></li>
+<li>Set its network to Bridged and start it</li>
+<li>On your phone, open the address it shows</li>
+</ol>
+<div class="way-actions">
+<a class="button primary small" href="https://github.com/mayfly-labs/mayfly-pond/releases/latest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Get Pond</a>
+<a class="button small" href="https://github.com/mayfly-labs/mayfly-pond#use-it"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Set it up</a>
 </div>
-<div class="actions">
-<a class="button primary" href="https://github.com/JGalego/mayfly#use-it"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Read the guide</a>
-<a class="button" href="https://github.com/JGalego/mayfly"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>GitHub</a>
+</article>
+<article class="way extension" aria-labelledby="extension-title">
+<header><img src="assets/logo.svg" width="112" height="112" alt=""><div><h3 id="extension-title">Mayfly Extension</h3><p class="tagline">Make the little app you wish you had</p></div></header>
+<ol class="steps">
+<li>Install <a href="https://podman-desktop.io/downloads">Podman Desktop</a></li>
+<li>Open Extensions &gt; <span class="nowrap">Install custom…</span></li>
+<li>Paste <code data-copy-text>ghcr.io/jgalego/<wbr><span class="nowrap">mayfly-extension:0.4.0<button class="copy-it" type="button" data-copy aria-label="Copy the image name" title="Copy"><svg class="i when-idle" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg><svg class="i when-copied" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></button><span class="copy-note" role="status"></span></span></code></li>
+</ol>
+<div class="way-actions">
+<a class="button small" href="https://github.com/JGalego/mayfly#use-it"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Read the guide</a>
+</div>
+</article>
 </div>
 </div>
 </section>

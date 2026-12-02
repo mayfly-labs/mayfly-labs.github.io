@@ -296,6 +296,8 @@ h2.eyebrow { font-family: inherit; line-height: 1.5; }
 /* The logos share a height, so the words under them line up across the two cards. */
 .way header img { width: auto; height: clamp(2.25rem, 6svh, 3rem); flex: none; }
 .way h3 { font-family: var(--serif); font-size: clamp(1.25rem, 3.2svh, 1.625rem); font-weight: 600; }
+.way h3 a { color: inherit; text-decoration-color: var(--orange); text-decoration-thickness: 0.09em; text-underline-offset: 0.2em; }
+.way header > a { flex: none; }
 /* A tagline keeps to one line. The longer one, the Pond's, is 19.8 times as wide as its size, so on a phone it shrinks to the room beside the logo.
    Elsewhere the card widens to fit it, and the size stays as it is. */
 .way .tagline { font-size: min(0.875rem, 100cqw / 20); white-space: nowrap; color: var(--muted); }
@@ -415,4 +417,10 @@ footer .brand img { width: 1.5rem; height: 1.5rem; }
   .ways { gap: 0.625rem; }
   .way { gap: 0.375rem; }
   .steps { font-size: 0.875rem; }
+}
+
+/* Narrow phones: smaller cover buttons, so the pair keeps to one line. */
+@media (max-width: 420px) {
+  .hero .actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .hero .button { gap: 0.375rem; padding-inline: 0.75rem; font-size: 0.9375rem; white-space: nowrap; }
 }
